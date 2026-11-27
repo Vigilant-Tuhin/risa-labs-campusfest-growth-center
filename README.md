@@ -1,7 +1,7 @@
 # CampusFest Mumbai: Growth Strategy & Growth Center
 **Challenge A: Attendee Growth** · RISA Labs Growth APM assignment
 
-Name: Biswas Tuhin Manik · Roll No.: 22MT3AI38 · College: Indian Institute of Technology Kharagpur
+Name: Tuhin Manik Biswas · Roll No.: 22MT3AI38 · College: Indian Institute of Technology Kharagpur
 
 | Deliverable | File / link |
 |---|---|
