@@ -5,8 +5,8 @@ Name: Biswas Tuhin Manik · Roll No.: 22MT3AI38 · College: Indian Institute of 
 
 | Deliverable | File / link |
 |---|---|
-| Part 1: three-slide strategy | `RISA_Growth_ChallengeA_Mumbai.pdf` (editable: `.pptx`, built on the provided template) |
-| Part 2: Growth Center (dashboard + management tool + AI analyst) | Claude-hosted: https://vigilant-risa-labs-campusfest-growth-center.vercel.app/ · standalone: `growth-center/` (deploy steps below) |
+| Part 1: three-slide strategy | `RISA_Growth_ChallengeA_Mumbai.pdf` |
+| Part 2: Growth Center (dashboard + management tool + AI analyst) | Web-hosted: https://vigilant-risa-labs-campusfest-growth-center.vercel.app/ · standalone: `growth-center/` (deploy steps below) |
 | Calculations | `analysis/analyze.py` (2025 funnel), `analysis/model.py` (2026 targets) |
 
 ---
@@ -50,7 +50,7 @@ Other findings that drove the plan:
 - **Waitlist is a dead end:** 89 people were ever waitlisted, 1 was later confirmed and 0 attended.
 - **Gate friction:** 80 people were denied or pending, and 60 of them never got in. Peak hour: 400 admissions on 12 Apr 18:00. 725 people came both days, and Day 2 drew 85 fewer than Day 1.
 
-## 4. Target model (slide 1)
+## 4. Target model
 
 `visitors = identified × reg% × gate%`, run per segment. Reg% and gate% are each channel's **2025 facts**. Volumes, reach, uplift and unit costs are **assumptions**:
 
@@ -70,7 +70,7 @@ Base bridge: 2,050 → +467 (shift ₹ from paid/creators to squads, captains, f
 Stretch bridge: 2,663 → +852 (tranche 2 volume) → +115 (full-strength engine) → +135 (Day-2 plus-ones) → +50 (walk-ins) = 3,815.
 Reproduce with `python3 analysis/model.py`.
 
-## 5. Prioritization framework (slide 2)
+## 5. Prioritization framework
 
 **Bodies per lakh (BPL)** = incremental verified visitors per ₹1 lakh, multiplied by a proof weight (A 1.0 = seen in our 2025 data, B 0.7 = adjacent evidence, C 0.4 = hunch), then by √(Δvisitors ÷ 100) so that a cheap but tiny idea can't outrank a big one. Dependencies break ties.
 
@@ -93,12 +93,6 @@ Not doing: paid-social prospecting (kept at ₹24k for retargeting only), creato
 **Data integrity:** the original dataset is embedded unchanged (duplicates included) and the app dedupes it at read time. Edits are stored as a replayable journal on top of the original, so reviewers can change data, watch the analytics move, undo any edit, or reset.
 
 **AI Growth Analyst & Copilot:** a tool-calling agent. The model never sees a pre-written answer. It chooses among 15 tools that compute on the live, edited data at the selected snapshot: `get_overview`, `get_campaign_metrics`, `get_trend`, `diagnose_funnel`, `get_engagement_effects`, `get_gate_operations`, `get_decision_board`, `simulate_reallocation`, `query_data` (a general group/filter/aggregate engine over all tables, used for unfamiliar questions), `calculate` (exact arithmetic), `describe_data` (dictionary, counting rules, and an explicit **not-in-data** list such as ticket price, demographics, college of each person, unique reach and causal lift), `list_tasks`, `propose_task`, `propose_campaign_change` and `propose_task_update`. Proposals render as cards and are saved **only after the user clicks Confirm**. Every answer shows expandable chips for the tools it ran, so a reviewer can check each number. Follow-ups carry the conversation history.
-
-### Deploy the standalone version (Vercel, free)
-1. Put `growth-center/` in a Git repo (it contains `index.html` and `api/gemini.js`), or run `vercel` inside that folder.
-2. In Vercel → Project → Settings → Environment Variables, add `GEMINI_API_KEY` (free from Google AI Studio).
-3. Deploy. The analyst detects the proxy automatically. Without it, users can click **Connect** and paste their own key.
-Opening `index.html` directly from disk also works for the dashboard. The analyst then needs a key via **Connect**.
 
 ### Try these (unfamiliar questions, changed data, honest refusals)
 - "Which campaign is the biggest bottleneck right now, and why?" then "And how did it look on 1 March?" (follow-up with a time shift).
